@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forui Infrastructure | Coming Soon</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #countdown {
+            font-size: 5rem;
+            font-weight: bold;
+            letter-spacing: -2px;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="countdown">02:00:00:00</div>
+
+    <footer>
+        &copy; 2026 Forui infrastructure.
+    </footer>
+
+    <script>
+        // Set the countdown for 2 days from now
+        const targetDate = new Date().getTime() + (2 * 24 * 60 * 60 * 1000);
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Format numbers to always show two digits
+            const format = (num) => String(num).padStart(2, '0');
+
+            document.getElementById("countdown").innerHTML = 
+                `${format(days)}:${format(hours)}:${format(minutes)}:${format(seconds)}`;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "WE ARE LIVE";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
